@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap');
+.lx-hero,.lx-foot{--ink:#14070d;--wine:#3a0f22;--gold:#d8b877;--ivory:#f6efe4;font-family:Jost,sans-serif;font-weight:300;color:var(--ivory);position:relative;overflow:hidden}
+.lx-hero *,.lx-foot *{box-sizing:border-box;margin:0;padding:0}
+.lx-hero a,.lx-foot a{color:inherit;text-decoration:none}
+.lx-hero a:focus-visible,.lx-foot a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* HERO: a small window that expands to full screen */
+.lx-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--ink)}
+.lx-stage{position:absolute;inset:0;
+  background:
+    linear-gradient(to top,rgba(20,7,13,.92),rgba(20,7,13,.2) 60%,rgba(20,7,13,.55)),
+    url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1800&q=85') center/cover,
+    radial-gradient(ellipse 45% 75% at 72% 0%,rgba(216,184,119,.45),transparent 70%),
+    radial-gradient(ellipse 60% 60% at 15% 100%,#6b1b3c,transparent 75%),
+    var(--wine);
+  animation:lx-expand 1.6s .3s cubic-bezier(.76,0,.18,1) both}
+@keyframes lx-expand{from{clip-path:inset(34% 36% round 14px);transform:scale(1.12)}to{clip-path:inset(0 0 round 0);transform:scale(1)}}
+.lx-nav,.lx-copy{position:relative;z-index:1;animation:lx-in .9s 1.5s both}
+@keyframes lx-in{from{opacity:0;transform:translateY(14px)}}
+.lx-nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:26px 6vw;border-bottom:1px solid rgba(246,239,228,.16)}
+.lx-brand{font:500 1.5rem 'Bodoni Moda',serif}
+.lx-links{display:flex;flex-wrap:wrap;gap:28px}
+.lx-links a:hover{color:var(--gold)}
+.lx-copy{margin-top:auto;padding:60px 6vw 9vh}
+.lx-copy h1{font:400 clamp(2.8rem,8vw,7rem)/1.02 'Bodoni Moda',serif;max-width:12ch}
+.lx-copy p{margin:22px 0 34px;max-width:46ch;font-size:1.1rem;line-height:1.7}
+.lx-actions{display:flex;flex-wrap:wrap;gap:14px}
+.lx-btn{padding:15px 32px;border:1px solid var(--gold);border-radius:40px;transition:background .3s,color .3s}
+.lx-btn:hover,.lx-btn.lx-solid{background:var(--gold);color:var(--ink)!important}
+.lx-btn.lx-solid:hover{background:var(--ivory);border-color:var(--ivory)}
+
+/* FOOTER: frosted glass over soft evening lights */
+.lx-foot{padding:14vh 4vw 4vw;
+  background:
+    radial-gradient(circle at 18% 25%,#d8b877 0 7%,transparent 20%),
+    radial-gradient(circle at 80% 70%,#9c2f55 0 10%,transparent 35%),
+    radial-gradient(circle at 60% 10%,#b98a55 0 3%,transparent 14%),
+    var(--ink)}
+.lx-glass{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,64px);border-radius:24px;
+  background:rgba(246,239,228,.07);border:1px solid rgba(246,239,228,.2);
+  -webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%)}
+.lx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:36px}
+.lx-foot h2{font:400 clamp(1.8rem,3.5vw,2.6rem)/1.2 'Bodoni Moda',serif}
+.lx-foot h3{font-weight:500;color:var(--gold);margin-bottom:14px;font-size:1rem}
+.lx-foot ul{list-style:none;line-height:2.2}
+.lx-foot li a:hover{color:var(--gold)}
+.lx-base{margin-top:48px;padding-top:22px;border-top:1px solid rgba(246,239,228,.18);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.lx-stage,.lx-nav,.lx-copy{animation:none}}
+
+/* organizer photo */
+.organizer-photo{width:180px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid #d8b877}
+
+/* Gather: navigation in the same style */
+body .nav{background:#14070d;border-bottom:1px solid rgba(216,184,119,.3);color:#f6efe4}
+body .nav .brand{color:#f6efe4;font-family:'Bodoni Moda',serif}
+body .nav .link{color:#f6efe4;background:transparent}
+body .nav .link:hover,body .nav .link.active{color:#d8b877}
+body .nav .who{color:#f6efe4}
+body .nav .who button{color:#f6efe4;background:transparent;border:1px solid #d8b877}
+
+/* Gather: hero search and footer details */
+.lx-hero{min-height:88vh;min-height:88svh}
+.lx-search{display:flex;flex-wrap:wrap;gap:12px;max-width:640px}
+.lx-search input{flex:1 1 260px;min-width:0;padding:15px 24px;border-radius:40px;border:1px solid rgba(246,239,228,.35);background:rgba(20,7,13,.55);color:#f6efe4;font:inherit}
+.lx-search input::placeholder{color:rgba(246,239,228,.7)}
+button.lx-btn{font:inherit;cursor:pointer}
+.lx-foot p{margin-top:14px;line-height:1.7}
+.lx-base{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+/* Organizer profile: show the complete portrait */
+body .organizer-photo {
+  width: 100%;
+  height: 390px;
+  aspect-ratio: auto;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  body .organizer-photo {
+    height: 340px;
+  }
+}

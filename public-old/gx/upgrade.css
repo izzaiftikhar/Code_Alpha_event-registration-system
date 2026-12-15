@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap');
+/* Hero */
+.gx-hero{position:relative;min-height:calc(100vh - 70px)!important;background:linear-gradient(90deg,rgba(3,6,20,.9) 0,rgba(3,6,20,.6) 34%,rgba(3,6,20,0) 58%),url(hero.jpg) center 20%/cover no-repeat!important}
+.gx-hero::before,.gx-hero::after{display:none!important}
+.gx-hero h1{font-family:'Bodoni Moda',serif!important;font-weight:400!important;font-size:clamp(2.6rem,4.8vw,4.8rem)!important;line-height:1.08!important;max-width:min(11em,44vw)!important}
+/* Organizer profile */
+.gx-org,.gx-org p,.gx-org li,.gx-org span,.gx-org a,.gx-row{font-family:'Jost',sans-serif!important}
+.gx-org h1,.gx-org h2,.gx-row h2,.gx-row h3,.gx-events{font-family:'Bodoni Moda',serif!important;font-weight:500!important;letter-spacing:0!important;color:#2a0f1c!important}
+.gx-org h1,.gx-org h2{font-size:clamp(2.8rem,5.5vw,5rem)!important;line-height:1.05!important;margin:0 0 .25em!important}
+.gx-org p{font-size:1.1rem!important;line-height:1.75!important;max-width:62ch;color:#4d3f45!important}
+.gx-org img{width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:cover!important;border-radius:200px 200px 8px 8px;box-shadow:18px 18px 0 #d9b878}
+.gx-org *:has(>img){background:none!important;height:auto!important}
+.gx-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px;width:auto!important;max-width:1110px!important;margin:0 auto!important;padding:44px 0!important;background:none!important;border:0!important;border-top:1px solid #d9b878!important;border-radius:0!important;box-shadow:none!important}
+.gx-row>h2,.gx-row>h3{grid-column:1;font-size:1.75rem!important;line-height:1.2!important;margin:0!important}
+.gx-row>:not(h2):not(h3){grid-column:2;margin-top:0!important;font-size:1.08rem;line-height:1.75;color:#4d3f45}
+.gx-hide{display:none!important}
+.gx-events{font-size:clamp(2rem,4vw,3.2rem)!important}
+/* Footer */
+.gx-foot{position:relative;background:linear-gradient(rgba(22,8,15,.25),rgba(22,8,15,.65)),url(footer.jpg) center/cover no-repeat!important}
+.gx-foot::before,.gx-foot::after,.gx-blob{display:none!important}
+.gx-glass{background:rgba(22,8,15,.38)!important;backdrop-filter:blur(10px) saturate(130%);-webkit-backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,235,200,.28)!important}
+@media(max-width:760px){.gx-hero h1{max-width:100%!important}.gx-hero{background-position:62% top!important}.gx-row{grid-template-columns:1fr;margin:0 20px!important}.gx-row>*{grid-column:1!important}}

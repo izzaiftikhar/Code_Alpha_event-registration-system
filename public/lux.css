@@ -1,0 +1,172 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+.lx-hero,.lx-foot{--ink:#070a14;--wine:#0f1a3a;--gold:#7791d8;--ivory:#e4e9f6;font-family:Jost,sans-serif;font-weight:300;color:var(--ivory);position:relative;overflow:hidden}
+.lx-hero *,.lx-foot *{box-sizing:border-box;margin:0;padding:0}
+.lx-hero a,.lx-foot a{color:inherit;text-decoration:none}
+.lx-hero a:focus-visible,.lx-foot a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* HERO: a small window that expands to full screen */
+.lx-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--ink)}
+.lx-stage{position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(3,6,20,.9),rgba(3,6,20,.6) 34%,rgba(3,6,20,0) 58%),url('images/hero.jpg') center 20%/cover no-repeat,#030614;
+  animation:lx-expand 1.6s .3s cubic-bezier(.76,0,.18,1) both}
+@keyframes lx-expand{from{clip-path:inset(34% 36% round 14px);transform:scale(1.12)}to{clip-path:inset(0 0 round 0);transform:scale(1)}}
+.lx-nav,.lx-copy{position:relative;z-index:1;animation:lx-in .9s 1.5s both}
+@keyframes lx-in{from{opacity:0;transform:translateY(14px)}}
+.lx-nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:26px 6vw;border-bottom:1px solid rgba(228,233,246,.16)}
+.lx-brand{font:500 1.5rem 'Bodoni Moda',serif}
+.lx-links{display:flex;flex-wrap:wrap;gap:28px}
+.lx-links a:hover{color:var(--gold)}
+.lx-copy{margin-top:auto;padding:60px 6vw 9vh}
+.lx-copy h1{font:400 clamp(2.8rem,8vw,7rem)/1.02 'Bodoni Moda',serif;max-width:12ch}
+.lx-copy p{margin:22px 0 34px;max-width:46ch;font-size:1.1rem;line-height:1.7}
+.lx-actions{display:flex;flex-wrap:wrap;gap:14px}
+.lx-btn{padding:15px 32px;border:1px solid var(--gold);border-radius:40px;transition:background .3s,color .3s}
+.lx-btn:hover,.lx-btn.lx-solid{background:var(--gold);color:var(--ink)!important}
+.lx-btn.lx-solid:hover{background:var(--ivory);border-color:var(--ivory)}
+
+/* FOOTER: frosted glass over soft evening lights */
+.lx-foot{padding:14vh 4vw 4vw;
+  background:
+    radial-gradient(circle at 18% 25%,#7791d8 0 7%,transparent 20%),
+    radial-gradient(circle at 80% 70%,#2f4c9c 0 10%,transparent 35%),
+    radial-gradient(circle at 60% 10%,#516ebd 0 3%,transparent 14%),
+    var(--ink)}
+.lx-glass{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,64px);border-radius:24px;
+  background:rgba(228,233,246,.07);border:1px solid rgba(228,233,246,.2);
+  -webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%)}
+.lx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:36px}
+.lx-foot h2{font:400 clamp(1.8rem,3.5vw,2.6rem)/1.2 'Bodoni Moda',serif}
+.lx-foot h3{font-weight:500;color:var(--gold);margin-bottom:14px;font-size:1rem}
+.lx-foot ul{list-style:none;line-height:2.2}
+.lx-foot li a:hover{color:var(--gold)}
+.lx-base{margin-top:48px;padding-top:22px;border-top:1px solid rgba(228,233,246,.18);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.lx-stage,.lx-nav,.lx-copy{animation:none}}
+
+/* organizer photo */
+
+/* Gather: navigation in the same style */
+body .nav{background:#070a14;border-bottom:1px solid rgba(119,145,216,.3);color:#e4e9f6}
+body .nav .brand{color:#e4e9f6;font-family:'Bodoni Moda',serif}
+body .nav .link{color:#e4e9f6;background:transparent}
+body .nav .link:hover,body .nav .link.active{color:#7791d8}
+body .nav .who{color:#e4e9f6}
+body .nav .who button{color:#e4e9f6;background:transparent;border:1px solid #7791d8}
+
+/* Gather: hero search and footer details */
+.lx-hero{min-height:88vh;min-height:88svh}
+.lx-search{display:flex;flex-wrap:wrap;gap:12px;max-width:640px}
+.lx-search input{flex:1 1 260px;min-width:0;padding:15px 24px;border-radius:40px;border:1px solid rgba(228,233,246,.35);background:rgba(7,10,20,.55);color:#e4e9f6;font:inherit}
+.lx-search input::placeholder{color:rgba(228,233,246,.7)}
+button.lx-btn{font:inherit;cursor:pointer}
+.lx-foot p{margin-top:14px;line-height:1.7}
+.lx-base{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+/* Organizer profile: show the complete portrait */
+
+@media (max-width: 700px) {
+}
+
+.lx-copy h1{font-size:clamp(2.6rem,4.8vw,4.8rem);max-width:min(11em,44vw)}
+/* Organizer profile */
+/* Footer: photo behind the frosted glass */
+.lx-glass{background:rgba(7,10,20,.38);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+@media(max-width:760px){.lx-copy h1{max-width:100%}.lx-stage{background-position:62% top}}
+
+/* v3: midnight blue theme */
+:root{--display:'Bodoni Moda',serif;--body:Jost,sans-serif}
+body .nav{background:#060a1c}
+body .about-hero{display:flex;align-items:center;min-height:82vh;padding:64px 6vw;background:linear-gradient(90deg,rgba(6,10,28,.94),rgba(6,10,28,.7) 45%,rgba(6,10,28,.1)),url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1800&q=85') center 60%/cover}
+body .about-hero-image{display:none}
+body .about-hero-copy{max-width:560px;padding:0}
+body .about-hero h1,body .about-hero h1 span,body .about-hero p{color:#f2f5ff}
+body .about-story{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:96px 6vw;border:0}
+body .about-story>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px rgba(10,20,70,.22)}
+body .about-purpose{padding:110px 6vw;text-align:center;background:linear-gradient(rgba(6,10,28,.82),rgba(12,24,74,.86))}
+body .about-button{background:#2f4bd6;color:#fff;border-radius:40px}
+body .about-button-light{background:#dbe3ff;color:#0b1236}
+/* organizer: glass cards */
+/* footer photo */
+.lx-glass{background:rgba(9,15,42,.45)}
+@media(max-width:760px){body .about-story{grid-template-columns:1fr}}
+
+/* shared palette */
+:root{--mist:#eef1f8;--ink:#0b1030;--ivory:#eef1f8;--cobalt:#101a44;--cobalt-d:#070b1e;--forest:#101a44;--coral:#2f4bd6;--gold:#2f4bd6;--sage:#9db4ff;--ok:#2f4bd6;--muted:#565d78}
+body{background:#eef1f8}
+body #view-about .about-story h2{color:#101a44}
+body .gather-cta h2 span,body .cta-eyebrow{color:#2f4bd6}
+body .cta-primary{background:#101a44;color:#fff}
+
+/* footer: different photo, tinted blue */
+/* story: white, with quote */
+body #view-about .about-story{background:#fff;max-width:none;width:auto;margin:0;padding:80px max(24px,calc((100% - 1140px)/2))}
+/* organizer: white, portrait, compact glass cards */
+body .organizer-page{max-width:none;width:auto;margin:0;padding:48px max(20px,calc((100% - 1040px)/2)) 70px;font-family:Jost,sans-serif;background:radial-gradient(circle at 92% 30%,#cfdaff,transparent 26%),radial-gradient(circle at 5% 62%,#dbe4ff,transparent 28%),#fff}
+body .organizer-page :is(h1,h2,h3){font-family:'Bodoni Moda',serif;font-weight:500;letter-spacing:0;color:#101a44}
+body .organizer-page :is(p,li,span,a){font-family:Jost,sans-serif}
+body .organizer-hero{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin:0 0 32px;padding:0;border:0}
+body .organizer-photo-wrap{background:#fff;padding:10px;height:auto;border:1px solid #dbe2f5;border-radius:18px;box-shadow:0 18px 44px rgba(16,26,68,.16)}
+body .organizer-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top center;border:0;border-radius:10px;box-shadow:none}
+body .organizer-intro h1{font-size:clamp(2.4rem,4.5vw,3.8rem);line-height:1.1;margin:0 0 6px}
+body .organizer-intro h2{font:500 1.15rem Jost,sans-serif;color:#2446c7;margin:0 0 16px}
+body .organizer-intro p{font-size:1.05rem;line-height:1.7;color:#4a5273;max-width:56ch}
+body .organizer-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin:0;padding:0}
+body .organizer-detail-card{display:block;margin:0;padding:22px 24px;border:1px solid rgba(80,110,210,.22);border-radius:16px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(16,26,68,.07);transition:transform .25s,box-shadow .25s,border-color .25s}
+body .organizer-page>.organizer-detail-card{margin-top:18px}
+body .organizer-detail-card:hover{transform:translateY(-6px);border-color:#2f4bd6;box-shadow:0 18px 40px rgba(47,75,214,.22)}
+body .organizer-detail-card h2{font-size:1.3rem;margin:0 0 12px}
+body .organizer-detail-card :is(p,li){margin:0 0 6px;font-size:.98rem;line-height:1.6;color:#4a5273}
+body .organizer-detail-card ul{list-style:none;margin:0;padding:0}
+body .organizer-tags{display:flex;flex-wrap:wrap;gap:8px}
+body .organizer-tags span{padding:6px 12px;font-size:.85rem;background:#eef2ff;border:1px solid #d3dcfa;border-radius:30px;color:#101a44}
+body .organizer-events{margin:48px 0 0;padding:0;border:0}
+@media(max-width:760px){body .organizer-hero{grid-template-columns:1fr;gap:24px}body .organizer-photo-wrap{max-width:320px}}
+@media(prefers-reduced-motion:reduce){body .organizer-detail-card{transition:none}}
+
+/* founder quote */
+body .story-quote{grid-column:1/-1;justify-self:center;width:100%;max-width:760px;margin:30px auto 60px;text-align:left;color:#101a44}
+body .story-quote::before{content:"\201C";display:block;font:700 6rem/.7 'Bodoni Moda',serif;margin-bottom:8px}
+body .story-quote p{margin:0;font:400 clamp(2rem,3.6vw,3rem)/1.3 'Bodoni Moda',serif;color:#101a44}
+body .story-quote footer{margin-top:36px}
+body .story-quote footer::before{content:"";display:block;width:110px;height:3px;background:#101a44;margin-bottom:28px}
+body .story-quote strong{display:block;font:700 1.2rem 'Bodoni Moda',serif;text-transform:uppercase;letter-spacing:.02em}
+body .story-quote cite{display:block;margin-top:4px;font:italic 400 1.15rem 'Bodoni Moda',serif}
+
+/* 2 x 2 profile cards */
+body .organizer-details{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+@media(max-width:760px){body .organizer-details{grid-template-columns:1fr}}
+/* readable quote and purpose section */
+body .story-quote p{font:700 clamp(1.7rem,3vw,2.5rem)/1.45 'Libre Baskerville',Georgia,serif}
+body .story-quote::before{font-family:'Libre Baskerville',Georgia,serif}
+body .story-quote p::after{content:"\201D";display:block;text-align:right;font-size:2.4em;line-height:.7;margin-top:18px}
+body .story-quote strong,body .story-quote cite{font-family:'Libre Baskerville',Georgia,serif}
+body #view-about .about-purpose{max-width:none;width:auto;margin:0;background:linear-gradient(rgba(6,10,28,.72),rgba(10,20,64,.8)),url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85') center/cover,#1b348f;background-blend-mode:normal,luminosity,normal}
+body #view-about .about-purpose h2 span{color:#b9c8ff}
+body #view-about .about-purpose p{color:#fff;font-weight:500;font-size:1.15rem}
+/* photo cards */
+body .grid .card{position:relative;padding:10px;background:#fff;border:1px solid #e1e6f5;border-radius:30px;box-shadow:0 14px 34px rgba(16,26,68,.12)}
+body .grid .card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(47,75,214,.25)}
+body .grid .card .img{aspect-ratio:auto;height:440px;border-radius:22px;background-size:cover;background-position:center}
+body .grid .card .body{position:absolute;left:10px;right:10px;bottom:10px;flex:none;isolation:isolate;padding:64px 20px 18px;border-radius:0 0 22px 22px;overflow:hidden;background:none;gap:5px}
+body .grid .card .body::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,14,32,0),rgba(10,14,32,.8) 38%,rgba(10,14,32,.95));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
+body .grid .card .body h3{font:600 1.25rem/1.3 Jost,sans-serif;letter-spacing:0;color:#fff}
+body .grid .card .body :is(.meta,.price){color:#dfe4f7}
+body .grid .card .body .price{font:600 1.15rem Jost,sans-serif;color:#fff}
+body .grid .card .foot{display:flex;align-items:center;gap:12px;margin-top:8px}
+body .grid .card .foot::after{content:"View  +";white-space:pre}
+body .grid .card .foot::after,body .grid .card .organizer-event-link{margin-left:auto;padding:9px 20px;border-radius:30px;background:#fff;color:#101a44;font:600 .95rem Jost,sans-serif}
+body .grid .card .organizer-event-link{align-self:flex-start;margin:8px 0 0}
+body .grid .card .bar{margin-top:8px;height:4px;background:rgba(255,255,255,.2)}
+body .grid .card .bar i{background:#9db4ff}
+
+/* FINAL FOOTER BACKGROUND */
+body footer.lx-foot {
+  background:
+    linear-gradient(rgba(6,10,28,.28), rgba(6,10,28,.68)),
+    url('/images/footer.jpg') center center / cover no-repeat;
+  position: relative;
+}
+
+body footer.lx-foot .lx-glass {
+  background: rgba(9,15,42,.42);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+}

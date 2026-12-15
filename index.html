@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gather | Event Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lux.css?v=6">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#" data-view="events">Gather</a>
+  <nav>
+    <button data-view="about" class="link">About</button>
+    <button data-view="events" class="link active">Events</button>
+    <button data-view="organizer" class="link">Organizer profile</button>
+    <button data-view="mine" class="link">My registrations</button>
+    <button data-view="admin" class="link" id="adminLink" hidden>Organizer</button>
+  </nav>
+  <div class="who" id="who"></div>
+</header>
+
+<main>
+  <section id="view-events">
+    <div class="lx-hero">
+      <div class="lx-stage"></div>
+      <div class="lx-copy">
+        <h1>Book the events worth showing up for.</h1>
+        <p>Concerts, workshops, summits and dinners. Pick one, register in a minute, manage it from one place.</p>
+        <form class="lx-search" id="searchForm">
+          <input id="q" type="search" placeholder="Search by event, topic or city" aria-label="Search events">
+          <button class="lx-btn lx-solid">Search</button>
+        </form>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <section class="gather-cta" id="gather-cta">
+      <div class="cta-content">
+        <span class="cta-eyebrow">A WORLD OF EXPERIENCES</span>
+        <h2>Life happens<br>when you <span>show up.</span></h2>
+        <p>From creative workshops to unforgettable gatherings, discover events that bring people together.</p>
+        <div class="cta-actions">
+          <button class="cta-primary" data-signup>Get started <span aria-hidden="true">→</span></button>
+          <button class="cta-secondary" data-view="events">Explore events</button>
+        </div>
+        <div class="cta-note">Find your people. Discover your next thing.</div>
+      </div>
+      <div class="cta-visual">
+        <img
+          src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1100&q=85"
+          alt="People attending a live event together"
+          loading="lazy"
+        >
+        <div class="cta-image-caption">
+          <span class="caption-dot"></span>
+          <span>Good moments start with showing up.</span>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section id="view-mine" hidden>
+    <div class="wrap narrow">
+      <h2 class="h2">My registrations</h2>
+      <div id="mineList"></div>
+    </div>
+  </section>
+
+  <section id="view-admin" hidden>
+    <div class="wrap">
+      <div class="row between"><h2 class="h2">Organizer dashboard</h2><div class="row admin-actions"><button class="btn" id="editOrganizerProfile">Edit profile</button><button class="btn primary" id="newEvent">New event</button></div></div>
+      <div class="stats" id="stats"></div>
+      <div class="tablewrap"><table class="table" id="adminTable"></table></div>
+    </div>
+  </section>
+
+  <section id="view-organizer" hidden>
+    <div id="organizerProfileContent" class="organizer-page">
+      <div class="empty">Loading organizer profile...</div>
+    </div>
+  </section>
+
+  <section id="view-about" hidden>
+    <div class="about-hero">
+      <div class="about-hero-copy">
+        <h1>More than plans.<br><span>Moments that connect.</span></h1>
+        <p>Life feels richer when we experience it together. Gather makes it easier to discover events, find your next experience and bring people together.</p>
+        <button class="about-button" data-view="events">Explore events <span>→</span></button>
+      </div>
+      <div class="about-hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85"
+          alt="Friends enjoying time together at a gathering"
+          loading="lazy"
+        >
+        <span class="about-image-caption">Together is a good place to be.</span>
+      </div>
+    </div>
+
+    <div class="about-story">
+      <blockquote class="story-quote">
+        <p>The best plans are the ones we still talk about.</p>
+        <footer><strong>Izza Iftikhar</strong><cite>Founder of Gather</cite></footer>
+      </blockquote>
+      <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=85" alt="Audience listening at an event" loading="lazy">
+      <div class="about-story-content">
+        <h2>Good experiences bring people closer.</h2>
+        <p>Finding something interesting to do should feel exciting, not complicated. Yet discovering events, keeping track of registrations and managing plans can take more effort than it should.</p>
+        <p>Gather brings these things into one place. Browse experiences, explore events that interest you and manage your registrations with ease.</p>
+      </div>
+    </div>
+
+    <div class="about-purpose">
+      <h2>Make time for experiences.<br><span>Make room for connection.</span></h2>
+      <p>Gather is built around a simple idea: the best plans are the ones that become meaningful memories. Whether it is a workshop, a concert, a dinner or a new community experience, there is always something worth showing up for.</p>
+      <button class="about-button about-button-light" data-view="events">Find your next event <span>→</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="lx-foot">
+  <div class="lx-glass">
+    <div class="lx-cols">
+      <div>
+        <h2><a href="#" data-view="events">Gather</a></h2>
+        <p>Bringing people together through experiences worth remembering.</p>
+      </div>
+      <div><h3>Explore</h3><ul>
+        <li><a href="#" data-view="events">Discover events</a></li>
+        <li><a href="#gather-cta" data-view="events">Get started</a></li>
+      </ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="#" data-view="mine">My registrations</a></li>
+        <li><a href="#" data-signup>Create an account</a></li>
+      </ul></div>
+      <div><h3>About Gather</h3><ul>
+        <li><a href="#" data-view="about">Read our story</a></li>
+        <li><a href="#" data-view="organizer">Organizer profile</a></li>
+      </ul></div>
+    </div>
+    <div class="lx-base">
+      <span>© <span id="footerYear">2026</span> Gather. All rights reserved.</span>
+      <a href="#" data-view="events">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js?v=6"></script>
+</body>
+</html>
