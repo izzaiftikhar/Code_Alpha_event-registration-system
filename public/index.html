@@ -8,11 +8,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="lux.css?v=10">
+<link rel="stylesheet" href="lux.css?v=13">
+<link rel="icon" href="images/logo-mark.png">
+<link rel="stylesheet" href="intro.css?v=1">
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="lock"><img class="m" src="images/logo-mark.png" alt=""><div class="n"><img src="images/logo-name.png" alt=""></div></div>
+</div>
+<script>setTimeout(function(){document.getElementById('intro').remove()},3600)</script>
 <header class="nav">
-  <a class="brand" href="#" data-view="events">Gather</a>
+  <a class="brand" href="#" data-view="events"><img class="logo-mark" src="images/logo-mark.png" alt="">Gather</a>
   <nav>
     <button data-view="about" class="link">About</button>
     <button data-view="events" class="link active">Events</button>
@@ -107,7 +114,7 @@
     <div class="about-story">
       <blockquote class="story-quote">
         <p>The best plans are the ones we still talk about.</p>
-        <footer><strong>Daniel Carter</strong><cite>Founder of Gather and Event Organizer</cite></footer>
+        <footer><strong>Daniel Carter</strong><cite>Event Organizer</cite></footer>
       </blockquote>
       <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=85" alt="Audience listening at an event" loading="lazy">
       <div class="about-story-content">
@@ -129,7 +136,7 @@
   <div class="lx-glass">
     <div class="lx-cols">
       <div>
-        <h2><a href="#" data-view="events">Gather</a></h2>
+        <h2><a href="#" data-view="events"><img class="logo-mark" src="images/logo-mark.png" alt="">Gather</a></h2>
         <p>Bringing people together through experiences worth remembering.</p>
       </div>
       <div><h3>Explore</h3><ul>
@@ -154,6 +161,6 @@
 
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

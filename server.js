@@ -2,6 +2,7 @@
 const path = require('path');
 require('./src/db');
 require('./src/seed');
+require('./src/add-events');
 
 const app = express();
 app.use(express.json());

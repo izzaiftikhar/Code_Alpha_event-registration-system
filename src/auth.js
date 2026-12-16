@@ -7,7 +7,13 @@ function auth(req, res, next) {
   const h = req.headers.authorization || '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : null;
   if (!token) return res.status(401).json({ error: 'Please log in to continue.' });
-  try { req.user = jwt.verify(token, SECRET); next(); }
+  try {
+    const { id } = jwt.verify(token, SECRET);
+    // The token can outlive the account, for example after data.db is recreated.
+    const user = require('./db').prepare('SELECT id, name, role FROM users WHERE id = ?').get(id);
+    if (!user) return res.status(401).json({ error: 'Your session expired. Please log in again.' });
+    req.user = user; next();
+  }
   catch { res.status(401).json({ error: 'Your session expired. Please log in again.' }); }
 }
 

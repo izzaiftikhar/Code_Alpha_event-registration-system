@@ -48,6 +48,6 @@ async function loads(url) {
   }
 
   // The original prices were very low for rupees (Rs 35), so scale them up once.
-  const fixed = db.prepare('UPDATE events SET price = price * 100 WHERE price > 0 AND price < 500').run();
+  const fixed = added ? db.prepare('UPDATE events SET price = price * 100 WHERE price IN (45,120,35,20,15,10,180)').run() : { changes: 0 };
   console.log(`Added ${added} events, updated ${fixed.changes} old prices.`);
 })();

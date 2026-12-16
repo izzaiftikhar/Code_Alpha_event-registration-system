@@ -68,7 +68,7 @@ $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
 function authModal(after, signup = false) {
-  openModal(`<div class="pad"><button class="x" onclick="closeModal()" aria-label="Close">Ã—</button>
+  openModal(`<div class="pad"><button class="x" onclick="closeModal()" aria-label="Close">×</button>
     <h2>${signup ? 'Create your account' : 'Welcome back'}</h2>
     <form id="authForm">
       ${signup ? '<label>Full name</label><input name="name" required autocomplete="name">' : ''}
@@ -100,22 +100,23 @@ async function loadEvents() {
   document.querySelectorAll('.card').forEach((c) => (c.onclick = () => openEvent(c.dataset.id)));
 }
 function card(e) {
-  const d = new Date(e.starts_at), pct = Math.round((e.booked / e.capacity) * 100);
-  const tag = e.spots_left === 0 ? '<span class="tag">Sold out</span>' : e.spots_left <= 10 ? `<span class="tag">${e.spots_left} left</span>` : '';
-  return `<article class="card" data-id="${e.id}" tabindex="0">
-    <div class="img" ${bg(e.image)}><div class="date"><b>${d.getDate()}</b><span>${d.toLocaleString([], { month: 'short' })}</span></div>${tag}</div>
-    <div class="body"><h3>${esc(e.title)}</h3><div class="meta">${esc(e.venue)}, ${esc(e.city)}</div>
-    <div class="meta">${fmtDate(e.starts_at)}</div>
-    <div class="foot"><span class="price">${money(e.price)}</span><span class="meta">${esc(e.category)}</span></div>
-    <div class="bar ${e.spots_left <= 10 ? 'low' : ''}"><i style="width:${pct}%"></i></div></div></article>`;
+  return `<article class="card organizer-event-card" data-id="${e.id}" tabindex="0">
+    <div class="img" ${bg(e.image)}></div>
+    <div class="body">
+      <h3>${esc(e.title)}</h3>
+      <div class="meta">${esc(e.venue)}, ${esc(e.city)}</div>
+      <div class="meta">${fmtDate(e.starts_at)}</div>
+      <span class="organizer-event-link">View event →</span>
+    </div>
+  </article>`;
 }
 async function openEvent(id) {
   const e = await api('/events/' + id);
   const u = state.user;
   openModal(`<div class="detail"><div class="pic" ${bg(e.image)}></div><div class="pad">
-    <button class="x" onclick="closeModal()" aria-label="Close">Ã—</button>
+    <button class="x" onclick="closeModal()" aria-label="Close">×</button>
     <span class="meta">${esc(e.category)}</span><h2>${esc(e.title)}</h2>
-    <div class="facts"><div><b>${fmtDate(e.starts_at)}</b></div><div>${esc(e.venue)}, ${esc(e.city)}</div><div>${money(e.price)} per person Â· ${e.spots_left} of ${e.capacity} spots left</div></div>
+    <div class="facts"><div><b>${fmtDate(e.starts_at)}</b></div><div>${esc(e.venue)}, ${esc(e.city)}</div><div>${money(e.price)} per person · ${e.spots_left} of ${e.capacity} spots left</div></div>
     <p>${esc(e.description)}</p>
     ${e.spots_left === 0 ? '<div class="empty">This event is sold out.</div>' : `
     <form id="regForm">
@@ -145,8 +146,8 @@ async function loadMine() {
     const past = new Date(r.starts_at) < new Date();
     return `<div class="reg"><div class="pic" ${bg(r.image)}></div><div class="info">
       <span class="status ${r.status}">${r.status === 'confirmed' ? 'Confirmed' : 'Cancelled'}</span>
-      <h3>${esc(r.title)}</h3><div class="meta">${fmtDate(r.starts_at)} Â· ${esc(r.venue)}, ${esc(r.city)}</div>
-      <div class="meta">${r.attendees} attendee(s) Â· ${money(r.price * r.attendees)}</div>
+      <h3>${esc(r.title)}</h3><div class="meta">${fmtDate(r.starts_at)} · ${esc(r.venue)}, ${esc(r.city)}</div>
+      <div class="meta">${r.attendees} attendee(s) · ${money(r.price * r.attendees)}</div>
       <div class="row" style="margin-top:8px">
         ${r.status === 'confirmed' && !past ? `<button class="btn sm danger" data-cancel="${r.id}">Cancel registration</button>` : ''}
         <button class="btn sm" data-open="${r.event_id}">${r.status === 'cancelled' && !past ? 'Register again' : 'View event'}</button></div></div></div>`;
@@ -177,19 +178,19 @@ async function loadAdmin() {
 $('#newEvent').onclick = () => eventForm();
 async function attendees(id) {
   const rows = await api(`/events/${id}/registrations`);
-  openModal(`<div class="pad"><button class="x" onclick="closeModal()" aria-label="Close">Ã—</button><h2>Attendees</h2>
+  openModal(`<div class="pad"><button class="x" onclick="closeModal()" aria-label="Close">×</button><h2>Attendees</h2>
     ${rows.length ? `<div class="tablewrap"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Guests</th><th>Status</th></tr></thead><tbody>${
       rows.map((r) => `<tr><td>${esc(r.full_name)}</td><td>${esc(r.email)}</td><td>${r.attendees}</td><td><span class="status ${r.status}">${r.status}</span></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nobody has registered yet.</div>'}</div>`);
 }
 function eventForm(e = {}) {
   const val = e.starts_at ? new Date(new Date(e.starts_at) - new Date(e.starts_at).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : '';
-  openModal(`<div class="pad"><button class="x" onclick="closeModal()" aria-label="Close">Ã—</button><h2>${e.id ? 'Edit event' : 'New event'}</h2>
+  openModal(`<div class="pad"><button class="x" onclick="closeModal()" aria-label="Close">×</button><h2>${e.id ? 'Edit event' : 'New event'}</h2>
     <form id="evForm"><label>Title</label><input name="title" required value="${esc(e.title)}">
     <label>Description</label><textarea name="description" required>${esc(e.description)}</textarea>
     <div class="two"><div><label>Category</label><input name="category" required value="${esc(e.category)}"></div><div><label>Starts</label><input name="starts_at" type="datetime-local" required value="${val}"></div></div>
     <div class="two"><div><label>Venue</label><input name="venue" required value="${esc(e.venue)}"></div><div><label>City</label><input name="city" required value="${esc(e.city)}"></div></div>
     <div class="two"><div><label>Capacity</label><input name="capacity" type="number" min="1" required value="${esc(e.capacity ?? 100)}"></div><div><label>Price (Rs)</label><input name="price" type="number" min="0" value="${esc(e.price ?? 0)}"></div></div>
-    <label>Image URL</label><input name="image" value="${esc(e.image)}" placeholder="https://â€¦">
+    <label>Image URL</label><input name="image" value="${esc(e.image)}" placeholder="https://…">
     <div class="err" id="evErr"></div><button class="btn primary" style="width:100%">Save event</button></form></div>`);
   $('#evForm').onsubmit = async (ev) => {
     ev.preventDefault(); const body = Object.fromEntries(new FormData(ev.target)); body.starts_at = new Date(body.starts_at).toISOString();
@@ -221,8 +222,8 @@ function tidy(p) {
     .replace(/\ba (?=attendee|event)/g, 'an ');
   return {
     ...p,
-    title: 'Founder and Event Organizer',
-    bio: demo.test(p.bio) ? 'Daniel Carter is the founder of Gather and an event organizer who believes a good event begins long before the doors open. He brings together planning, venues, suppliers and guest care so that conferences, workshops and community gatherings feel welcoming, well paced and easy to enjoy.' : p.bio,
+    title: 'Event Organizer',
+    bio: demo.test(p.bio) ? 'Daniel Carter is an event organizer who believes a good event begins long before the doors open. He brings together planning, venues, suppliers and guest care so that conferences, workshops and community gatherings feel welcoming, well paced and easy to enjoy.' : p.bio,
     experience: demo.test(p.experience) ? 'Daniel coordinates conferences, networking evenings, workshops and community gatherings from the first idea to the final guest. His work covers venue selection, supplier communication, event schedules and registration management. On the day he leads the team and supports guests, and afterwards he reviews feedback to improve the next event.' : p.experience,
     qualifications: line(p.qualifications),
     contributions: line(p.contributions)
