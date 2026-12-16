@@ -1,39 +1,120 @@
-# Gather — Event Registration System (Task 2)
+<p align="center">
+  <img src="public/images/logo-mark.png" alt="Gather logo" width="90">
+</p>
 
-Express.js REST API + SQLite database (`better-sqlite3`) with a responsive frontend.
+<h1 align="center">Gather</h1>
 
-## Run it
-```bash
-npm install
-npm start            # http://localhost:3000  (database is created and seeded automatically)
-```
-Demo logins: organizer `admin@events.com / Admin@123` · guest `guest@events.com / Guest@123`
+<p align="center">An event registration system where people discover events, book their places and manage their registrations.</p>
 
-## Task requirements -> where they live
-| Requirement | Where |
+Built as Task 2 of the CodeAlpha Backend Development Internship with **Express.js**, **SQLite** and plain **HTML, CSS and JavaScript**.
+
+## Features
+
+**For visitors and members**
+- Browse events, search them and filter by category
+- View event details and remaining seats
+- Sign up, log in and register 1 to 10 attendees
+- View and cancel your own registrations
+- Read the organizer's profile
+
+**For organizers**
+- Create, edit and delete events
+- View the attendees of each event
+- Edit the organizer profile
+
+**Interface**
+- Animated logo intro
+- Responsive layout with a full-screen menu and swipeable categories on phones
+
+## Tech stack
+
+| Layer | Tools |
 |---|---|
-| Express backend, routes & logic | `server.js`, `src/routes/*` |
-| Models for events and registrations | `src/db.js` (users, events, registrations) |
-| View events, details, submit registration | `GET /api/events`, `GET /api/events/:id`, `POST /api/events/:id/register` |
-| Link registrations to users + events; view/cancel | `GET /api/registrations/mine`, `DELETE /api/registrations/:id` |
-| Optional: auth + organizer panel | JWT login/signup, `admin` role, "Organizer" tab in the UI |
+| Server | Node.js, Express |
+| Database | SQLite (`better-sqlite3`) |
+| Authentication | JSON Web Tokens, `bcryptjs` |
+| Frontend | HTML, CSS, JavaScript |
+
+## Getting started
+
+You need **Node.js 22**.
+
+```bash
+git clone https://github.com/izzaiftikhar/Code_Alpha_event-registration-system.git
+cd Code_Alpha_event-registration-system
+npm install
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000). The database is created and filled with sample events on the first run.
+
+Sample accounts for local testing are defined in `src/seed.js`. Change them before putting the site online.
+
+## Configuration
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `PORT` | Server port | `3000` |
+| `JWT_SECRET` | Signs login tokens. Always set your own when deploying. | a development value |
+| `DB_FILE` | Location of the SQLite file | `data.db` in the project root |
+
+To use a `.env` file locally, copy `.env.example` to `.env`, edit it and run:
+
+```bash
+node --env-file=.env server.js
+```
+
+## Project structure
+
+```text
+server.js              App entry point
+update-profile.js      Fills in the organizer profile
+src/
+  db.js                Database tables
+  auth.js              Token and role checks
+  seed.js              Sample accounts and events
+  add-events.js        Additional events
+  routes/              API routes
+public/                Frontend (pages, styles, scripts, images)
+```
 
 ## API
-| Method | Endpoint | Auth |
+
+| Method | Endpoint | Access |
 |---|---|---|
-| POST | `/api/auth/register`, `/api/auth/login` | none |
-| GET | `/api/auth/me` | user |
-| GET | `/api/events?q=&category=&upcoming=1`, `/api/events/categories`, `/api/events/:id` | none |
-| POST | `/api/events/:id/register` | user |
-| GET | `/api/registrations/mine` | user |
-| DELETE | `/api/registrations/:id` | owner or organizer |
-| POST / PUT / DELETE | `/api/events`, `/api/events/:id` | organizer |
-| GET | `/api/events/:id/registrations`, `/api/registrations/stats/summary` | organizer |
+| POST | `/api/auth/register`, `/api/auth/login` | Public |
+| GET | `/api/auth/me` | Logged in |
+| GET | `/api/events` (`?q=`, `category=`, `upcoming=1`) | Public |
+| GET | `/api/events/categories`, `/api/events/:id` | Public |
+| POST | `/api/events/:id/register` | Logged in |
+| GET | `/api/registrations/mine` | Logged in |
+| DELETE | `/api/registrations/:id` | Owner or organizer |
+| POST | `/api/events` | Organizer |
+| PUT, DELETE | `/api/events/:id` | Organizer |
+| GET | `/api/events/:id/registrations` | Organizer |
+| GET | `/api/registrations/stats/summary` | Organizer |
+| GET | `/api/organizer/profile` | Public |
+| PUT | `/api/organizer/profile` | Organizer who owns the profile |
 
-Rules enforced: capacity checked inside a transaction (no overbooking), one active registration per user per event, cancelling frees seats, past events can't be booked or cancelled, re-registering after a cancel is allowed.
+## Booking rules
 
-## Using PostgreSQL instead
-All SQL lives in `src/db.js` and `src/routes/*`. Swap `better-sqlite3` for `pg`, change `?` placeholders to `$1, $2...` and `datetime('now')` defaults to `now()`.
+- Capacity is checked inside a database transaction, which prevents overbooking.
+- Each user can hold one active registration per event.
+- Cancelling frees the seats, and you can register again later.
+- Past events cannot be booked or cancelled.
 
-## Config
-Copy `.env.example` and set `JWT_SECRET` in production. Event images load from Unsplash (internet required).
+## Deploying on Vercel
+
+1. Set the Node.js version to **22.x**.
+2. Add `JWT_SECRET` and set `DB_FILE` to `/tmp/data.db`.
+3. Deploy.
+
+> **Note:** `/tmp` is temporary, so accounts and registrations can be lost at any time. This setup suits a preview only. Use a hosted database such as PostgreSQL to keep data.
+
+## Credits
+
+Event photos are loaded from [Unsplash](https://unsplash.com), so an internet connection is needed to see them.
+
+## Author
+
+**Izza Iftikhar** · [GitHub](https://github.com/izzaiftikhar) · [LinkedIn](https://linkedin.com/in/izza-iftikhar-a7400a373)
