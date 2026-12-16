@@ -1,0 +1,40 @@
+/* Phones */
+@media (max-width:640px){
+body .nav{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;padding:10px 14px;height:auto}
+body .nav .brand{grid-area:1/1;font-size:1.35rem}
+body .nav .who{grid-area:1/2;display:flex;gap:6px;align-items:center;margin:0}
+body .nav .who button{padding:6px 12px;font-size:.82rem}
+body .nav .who span{display:none}
+body .nav nav{grid-area:2/1/3/3;display:flex;width:100%;margin:0;justify-content:space-between;gap:4px;overflow-x:auto;scrollbar-width:none}
+body .nav .link{padding:6px 8px;font-size:.82rem;white-space:nowrap}
+.logo-mark{width:34px}
+body .lx-stage{background:linear-gradient(180deg,rgba(3,6,20,.35),rgba(3,6,20,.82) 40%,rgba(3,6,20,.94)),url('images/hero.jpg') 62% center/cover no-repeat}
+body .lx-hero h1{font-size:2.3rem;line-height:1.15}
+body .lx-search{flex-direction:column;align-items:stretch;gap:10px}
+body .lx-search input,body .lx-search button{width:100%;flex:none;min-height:48px}
+body .grid .card,body .grid .card .img{min-height:340px}
+body .detail .pic{min-height:180px;height:180px}
+body input,body textarea,body select{font-size:16px}
+}
+
+.burger{display:none}
+@media (max-width:640px){
+body .nav{grid-template-columns:1fr auto auto}
+body .nav .who{grid-area:1/2}
+body .nav .burger{display:block;grid-area:1/3;position:relative;z-index:102;width:40px;height:40px;background:none;border:0;cursor:pointer}
+.burger i{position:absolute;left:9px;width:22px;height:2px;border-radius:2px;background:#e4e9f6;transition:.25s}
+.burger i:nth-child(1){top:13px}.burger i:nth-child(2){top:19px}.burger i:nth-child(3){top:25px}
+.nav.open .burger i:nth-child(1){top:19px;transform:rotate(45deg)}
+.nav.open .burger i:nth-child(2){opacity:0}
+.nav.open .burger i:nth-child(3){top:19px;transform:rotate(-45deg)}
+body .nav nav{position:fixed;inset:0;z-index:100;grid-area:auto;flex-direction:column;justify-content:center;align-items:center;gap:18px;width:100%;height:100vh;height:100dvh;background:#060a1c;opacity:0;visibility:hidden;transition:.25s}
+body .nav.open nav{opacity:1;visibility:visible}
+body .nav nav .link{font-family:'Bodoni Moda',serif;font-size:2rem;padding:8px 16px}
+body .nav .brand,body .nav .who{position:relative;z-index:101}
+}
+
+@media (max-width:640px){
+body #chips{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+body #chips::-webkit-scrollbar{display:none}
+body #chips .chip{flex:0 0 auto;margin:0;white-space:nowrap;scroll-snap-align:start}
+}
