@@ -118,3 +118,5 @@ Event photos are loaded from [Unsplash](https://unsplash.com), so an internet co
 ## Author
 
 **Izza Iftikhar** · [GitHub](https://github.com/izzaiftikhar) · [LinkedIn](https://linkedin.com/in/izza-iftikhar-a7400a373)
+
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/izzaiftikhar/code_alpha_event-registration-system?utm_source=readme&utm_medium=badge)
