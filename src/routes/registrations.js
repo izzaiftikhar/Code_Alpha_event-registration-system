@@ -5,15 +5,19 @@ const { auth, adminOnly } = require('../auth');
 // View my registrations
 router.get('/mine', auth, (req, res) => {
   res.json(db.prepare(`
-    SELECT r.id, r.event_id, r.attendees, r.status, r.created_at, r.full_name, r.email, r.phone, r.notes,
+    SELECT r.id, r.event_id, r.attendees, r.seats, r.status, r.created_at, r.full_name, r.email, r.phone, r.notes,
            e.title, e.venue, e.city, e.starts_at, e.image, e.price, e.category
     FROM registrations r JOIN events e ON e.id = r.event_id
     WHERE r.user_id = ? ORDER BY e.starts_at ASC`).all(req.user.id));
 });
 
 // Organizer dashboard numbers
-router.get('/stats/summary', auth, adminOnly, (_req, res) => {
+router.get('/stats/summary', auth, adminOnly, (req, res) => {
   const one = (sql) => db.prepare(sql).get();
+  if (req.user.role !== 'admin') {
+    const r = db.prepare(`SELECT COUNT(*) c, COALESCE(SUM(r.attendees),0) a, COALESCE(SUM(r.attendees*e.price),0) m FROM registrations r JOIN events e ON e.id=r.event_id WHERE r.status='confirmed' AND e.organizer_id=?`).get(req.user.id);
+    return res.json({ events: db.prepare('SELECT COUNT(*) c FROM events WHERE organizer_id=?').get(req.user.id).c, registrations: r.c, attendees: r.a, revenue: r.m });
+  }
   res.json({
     events: one('SELECT COUNT(*) c FROM events').c,
     users: one(`SELECT COUNT(*) c FROM users WHERE role='user'`).c,

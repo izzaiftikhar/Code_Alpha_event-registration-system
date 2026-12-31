@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=16">
 <link rel="stylesheet" href="lux.css?v=13">
 <link rel="icon" href="images/logo-mark.png">
 <link rel="stylesheet" href="intro.css?v=1">
-<link rel="stylesheet" href="mobile.css?v=3">
+<link rel="stylesheet" href="mobile.css?v=5">
 </head>
 <body>
 <div id="intro" aria-hidden="true">
@@ -25,6 +25,7 @@
     <button data-view="about" class="link">About</button>
     <button data-view="events" class="link active">Events</button>
     <button data-view="organizer" class="link">Organizer profile</button>
+    <button data-view="dash" class="link">Dashboard</button>
     <button data-view="mine" class="link">My registrations</button>
     <button data-view="admin" class="link" id="adminLink" hidden>Organizer</button>
   </nav>
@@ -46,6 +47,11 @@
     </div>
     <div class="wrap">
       <div class="chips" id="chips"></div>
+      <div class="filters">
+        <select id="fCity" aria-label="City"></select>
+        <input id="fDate" type="date" aria-label="From date">
+        <select id="fSort" aria-label="Sort"><option value="soon">Soonest first</option><option value="late">Latest first</option></select>
+      </div>
       <div class="grid" id="grid"></div>
     </div>
 
@@ -74,6 +80,8 @@
     </section>
   </section>
 
+  <section id="view-dash" hidden><div class="wrap dash" id="dash"></div></section>
+
   <section id="view-mine" hidden>
     <div class="wrap narrow">
       <h2 class="h2">My registrations</h2>
@@ -86,6 +94,7 @@
       <div class="row between"><h2 class="h2">Organizer dashboard</h2><div class="row admin-actions"><button class="btn" id="editOrganizerProfile">Edit profile</button><button class="btn primary" id="newEvent">New event</button></div></div>
       <div class="stats" id="stats"></div>
       <div class="tablewrap"><table class="table" id="adminTable"></table></div>
+      <div id="users"></div>
     </div>
   </section>
 
@@ -162,7 +171,7 @@
 
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=17"></script>
 <script src="menu.js?v=2"></script>
 </body>
 </html>

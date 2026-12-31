@@ -38,3 +38,31 @@ body #chips{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;ove
 body #chips::-webkit-scrollbar{display:none}
 body #chips .chip{flex:0 0 auto;margin:0;white-space:nowrap;scroll-snap-align:start}
 }
+@media (max-width:700px){
+body .wrap.dash{grid-template-columns:minmax(0,1fr)}
+.side{display:flex;overflow-x:auto}.side button{flex:0 0 auto;min-height:44px}
+body .filters>*{width:100%;min-width:0;min-height:44px}
+body .two{grid-template-columns:1fr}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note-row{flex-wrap:wrap}
+.seat-row{grid-template-columns:18px repeat(10,minmax(0,1fr));gap:3px}
+.seat{height:34px}
+body .modal{padding:8px}
+body .admin-actions{flex-wrap:wrap}
+}
+@media (max-width:700px){body #dash .stats,body #stats{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* Admin tables become one card per row on phones */
+@media (max-width:700px){
+body #adminTable,body #adminTable tbody,body #users table,body #users tbody{display:block;width:100%;min-width:0}
+body #adminTable thead{display:none}
+body #adminTable tr,body #users tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px;border-bottom:1px solid #e2e8f0}
+body #adminTable td,body #users td{display:block;border:0;padding:0;white-space:nowrap}
+body #adminTable td:first-child,body #users td:first-child{flex:0 0 100%;white-space:normal;overflow-wrap:anywhere}
+body #adminTable td:nth-child(3)::before{content:"Booked: "}
+body #adminTable td:last-child{flex:0 0 100%}
+body #adminTable .actions{display:flex;justify-content:flex-start;gap:8px}
+body #adminTable .actions button{flex:1;min-height:40px}
+body #users td:nth-child(2){flex:1}
+body #users select,body #users button{width:100%;min-height:40px}
+}

@@ -10,7 +10,7 @@ function auth(req, res, next) {
   try {
     const { id } = jwt.verify(token, SECRET);
     // The token can outlive the account, for example after data.db is recreated.
-    const user = require('./db').prepare('SELECT id, name, role FROM users WHERE id = ?').get(id);
+    const user = require('./db').prepare('SELECT id, name, kind AS role FROM users WHERE id = ? AND active = 1').get(id);
     if (!user) return res.status(401).json({ error: 'Your session expired. Please log in again.' });
     req.user = user; next();
   }
@@ -18,6 +18,9 @@ function auth(req, res, next) {
 }
 
 const adminOnly = (req, res, next) =>
-  req.user && req.user.role === 'admin' ? next() : res.status(403).json({ error: 'Organizer access only.' });
+  ['organizer', 'admin'].includes(req.user?.role) ? next() : res.status(403).json({ error: 'Organizer access only.' });
 
-module.exports = { sign, auth, adminOnly };
+const superOnly = (req, res, next) =>
+  req.user?.role === 'admin' ? next() : res.status(403).json({ error: 'Administrator access only.' });
+
+module.exports = { sign, auth, adminOnly, superOnly };

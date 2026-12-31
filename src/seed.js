@@ -11,6 +11,11 @@ if (!db.prepare('SELECT 1 FROM users WHERE email = ?').get('admin@events.com')) 
     .run('Demo Guest', 'guest@events.com', bcrypt.hashSync('Guest@123', 10));
 }
 
+db.prepare("UPDATE users SET kind = 'organizer' WHERE email = 'admin@events.com' AND kind = 'attendee'").run();
+const { ADMIN_EMAIL: ae, ADMIN_PASSWORD: ap } = process.env;
+if (ae && ap && ap.length >= 8 && !db.prepare('SELECT 1 FROM users WHERE email = ?').get(ae.toLowerCase()))
+  db.prepare("INSERT INTO users (name,email,password_hash,kind) VALUES ('Administrator',?,?,'admin')").run(ae.toLowerCase(), bcrypt.hashSync(ap, 10));
+
 if (db.prepare('SELECT COUNT(*) c FROM events').get().c === 0) {
   const ins = db.prepare(`INSERT INTO events (title,description,category,venue,city,starts_at,capacity,price,image,organizer_id)
     VALUES (?,?,?,?,?,?,?,?,?,1)`);
